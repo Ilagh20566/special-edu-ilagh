@@ -9,6 +9,16 @@ import { createServer as createViteServer, createLogger } from "vite";
 import viteConfig from "../vite.config";
 import runApp from "./app";
 
+// Suppress PostCSS warning about the 'from' option
+const originalWarn = console.warn;
+console.warn = function(...args: any[]) {
+  const message = args.join(" ");
+  if (message.includes("PostCSS plugin did not pass the `from` option")) {
+    return;
+  }
+  originalWarn.apply(console, args);
+};
+
 export async function setupVite(app: Express, server: Server) {
   const viteLogger = createLogger();
   const serverOptions = {
